@@ -78,6 +78,11 @@ def main():
     snr_gt = {}          # snr -> total ground-truth speech samples
     snr_cov = {}         # snr -> covered ground-truth speech samples
     snr_leak_ms = {}     # snr -> list of per-clip leaked ms
+    # per-bed-category accumulators (so the rain finding is reproducible)
+    bed_gt = {}          # bed -> total ground-truth speech samples
+    bed_cov = {}         # bed -> covered ground-truth speech samples
+    bed_leak_ms = {}     # bed -> list of per-clip leaked ms
+    bed_fp_free = {}     # bed -> list of speech-free redacted fractions
     # false positive accumulators
     fp_free = []         # per speech-free clip: redacted fraction
     fp_out_num = 0       # speech clips: redacted samples outside the GT span
@@ -105,12 +110,18 @@ def main():
             snr_gt[snr] = snr_gt.get(snr, 0) + gt
             snr_cov[snr] = snr_cov.get(snr, 0) + cov
             snr_leak_ms.setdefault(snr, []).append((gt - cov) / sr * 1000.0)
+            bed = j["bed_category"]
+            bed_gt[bed] = bed_gt.get(bed, 0) + gt
+            bed_cov[bed] = bed_cov.get(bed, 0) + cov
+            bed_leak_ms.setdefault(bed, []).append((gt - cov) / sr * 1000.0)
             # FP outside the ground-truth span on speech clips
             redacted_total = int(mask.sum())
             fp_out_num += redacted_total - cov
             fp_out_den += n - gt
         else:
-            fp_free.append(float(mask.sum()) / n)
+            frac = float(mask.sum()) / n
+            fp_free.append(frac)
+            bed_fp_free.setdefault(j["bed_category"], []).append(frac)
 
     # ── report ────────────────────────────────────────────────────────────────
     print(f"Gate: enter={args.enter} exit={args.exit} pre-roll={args.pre_roll} "
@@ -132,6 +143,16 @@ def main():
     overall_rec = 100.0 * tot_cov / tot_gt if tot_gt else 0.0
     print(f"  overall recall {overall_rec:.1f}%  |  mean leak {np.mean(all_leak):.1f} ms/clip  "
           f"|  worst clip {max(all_leak):.1f} ms")
+    print()
+
+    print("Recall, leaked speech, and speech-free FP by bed category:")
+    print(f"  {'bed':>15}  {'recall%':>8}  {'leak ms mean':>13}  {'leak ms worst':>14}  {'free-FP%':>9}")
+    for bed in sorted(bed_gt):
+        rec = 100.0 * bed_cov[bed] / bed_gt[bed] if bed_gt[bed] else 0.0
+        leaks = bed_leak_ms[bed]
+        free = bed_fp_free.get(bed, [])
+        free_s = f"{100 * np.mean(free):.2f}" if free else "n/a"
+        print(f"  {bed:>15}  {rec:>8.1f}  {np.mean(leaks):>13.1f}  {max(leaks):>14.1f}  {free_s:>9}")
     print()
 
     print("False positives (audio redacted where there is no speech):")
