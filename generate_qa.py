@@ -34,6 +34,7 @@ CLIP_SECONDS = 30.0
 ESC50_SR = 44100
 CLIPS_PER_BED = 6                     # 6 x 5s = 30s
 BED_CATEGORIES = ["chirping_birds", "crickets", "wind", "rain", "engine"]  # wilderness -> urban
+BEDS_PER_CATEGORY = 4                 # draw N beds per category and cross every source against each, to separate bed effects from speaker effects
 NUM_SPEECH_SOURCES = 4                # 2 single (M, F) + (NUM_SPEECH_SOURCES - 2) overlap mixes
 SNR_LEVELS_DB = [0, -5, -10, -15, -20]   # audible -> deeply buried (find the collapse)
 SPEECH_FREE_COUNT = 25               # bed-only clips, for the false-positive rate
@@ -257,7 +258,7 @@ def main():
         if c not in cat_files:
             sys.exit(f"category not found in ESC-50 meta: {c}")
 
-    n_speech = len(BED_CATEGORIES) * NUM_SPEECH_SOURCES * len(SNR_LEVELS_DB)
+    n_speech = len(BED_CATEGORIES) * BEDS_PER_CATEGORY * NUM_SPEECH_SOURCES * len(SNR_LEVELS_DB)
     print(f"Bed categories (wilderness -> urban): {BED_CATEGORIES}")
     print(f"Loudness normalization: {loud_method} "
           f"(target {TARGET_LUFS} LUFS / {TARGET_RMS_DBFS} dBFS RMS)")
@@ -267,31 +268,35 @@ def main():
           f"{n_speech + SPEECH_FREE_COUNT} clips\n")
 
     idx = 0
-    # One canonical, loudness-normalized bed per category; reused across its
-    # speech clips so only speech + SNR + offset vary.
+    # Draw BEDS_PER_CATEGORY beds per category and cross every speech source
+    # against every bed, so bed effects and speaker effects can be separated. Each
+    # bed is held constant across the sources and SNRs that share it, and it is
+    # tagged with bed_index so a clip's bed is identifiable in the sidecar.
     for cat in BED_CATEGORIES:
-        bed, bed_clips = build_bed(cat_files[cat], rng, normalize)
-        for sid, speech in sources:
-            for snr in SNR_LEVELS_DB:
-                idx += 1
-                clip, i0, i1 = mix(bed, speech, snr, rng)
-                name = f"speech_{idx:03d}_{cat}_{sid}_snr{snr:+03d}"
-                write_clip(name, clip, {
-                    "clip": name + ".wav",
-                    "has_speech": True,
-                    "bed_category": cat,
-                    "bed_source_clips": bed_clips,
-                    "speech_source_id": sid,
-                    "snr_db": snr,
-                    "speech_start_s": round(i0 / SAMPLE_RATE, 6),
-                    "speech_end_s": round(i1 / SAMPLE_RATE, 6),
-                    "speech_start_sample": i0,
-                    "speech_end_sample": i1,
-                    "speech_len_s": round((i1 - i0) / SAMPLE_RATE, 6),
-                    "sample_rate": SAMPLE_RATE,
-                    "duration_s": CLIP_SECONDS,
-                    "loudness_method": loud_method,
-                })
+        for bed_i in range(BEDS_PER_CATEGORY):
+            bed, bed_clips = build_bed(cat_files[cat], rng, normalize)
+            for sid, speech in sources:
+                for snr in SNR_LEVELS_DB:
+                    idx += 1
+                    clip, i0, i1 = mix(bed, speech, snr, rng)
+                    name = f"speech_{idx:03d}_{cat}_bed{bed_i}_{sid}_snr{snr:+03d}"
+                    write_clip(name, clip, {
+                        "clip": name + ".wav",
+                        "has_speech": True,
+                        "bed_category": cat,
+                        "bed_index": bed_i,
+                        "bed_source_clips": bed_clips,
+                        "speech_source_id": sid,
+                        "snr_db": snr,
+                        "speech_start_s": round(i0 / SAMPLE_RATE, 6),
+                        "speech_end_s": round(i1 / SAMPLE_RATE, 6),
+                        "speech_start_sample": i0,
+                        "speech_end_sample": i1,
+                        "speech_len_s": round((i1 - i0) / SAMPLE_RATE, 6),
+                        "sample_rate": SAMPLE_RATE,
+                        "duration_s": CLIP_SECONDS,
+                        "loudness_method": loud_method,
+                    })
 
     # Speech-free: independently sampled beds (SPEECH_FREE_COUNT / #cats per cat).
     per_cat = SPEECH_FREE_COUNT // len(BED_CATEGORIES)
@@ -307,6 +312,7 @@ def main():
                 "clip": name + ".wav",
                 "has_speech": False,
                 "bed_category": cat,
+                "bed_index": None,
                 "bed_source_clips": bed_clips,
                 "speech_source_id": None,
                 "snr_db": None,
