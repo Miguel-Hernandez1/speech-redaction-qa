@@ -37,7 +37,7 @@ BED_CATEGORIES = ["chirping_birds", "crickets", "wind", "rain", "engine"]  # wil
 BEDS_PER_CATEGORY = 4                 # draw N beds per category and cross every source against each, to separate bed effects from speaker effects
 NUM_SPEECH_SOURCES = 4                # 2 single (M, F) + (NUM_SPEECH_SOURCES - 2) overlap mixes
 SNR_LEVELS_DB = [0, -5, -10, -15, -20]   # audible -> deeply buried (find the collapse)
-SPEECH_FREE_COUNT = 25               # bed-only clips, for the false-positive rate
+SPEECH_FREE_COUNT = 100              # bed-only clips (20/category), for a stable false-positive rate
 
 SPEECH_LEN_RANGE_S = (3.0, 8.0)       # placed speech length, drawn per clip (exercises the gate's hangover)
 SPEECH_SOURCE_SECONDS = 8.0           # prepare each source at the max length; each clip truncates to its drawn length
