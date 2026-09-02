@@ -5,3 +5,4 @@ scores/
 *.tar.gz
 *.zip
 listening/*.wav
+__pycache__/
