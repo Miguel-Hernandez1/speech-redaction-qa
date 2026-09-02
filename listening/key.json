@@ -1,0 +1,362 @@
+{
+  "lt_001": {
+    "source_clip": "speech_163_wind_bed0_single_M_2428_snr-10.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -10,
+    "speech_start_s": 10.836187,
+    "speech_end_s": 17.315125
+  },
+  "lt_002": {
+    "source_clip": "speech_330_engine_bed0_single_F_1993_snr-20.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -20,
+    "speech_start_s": 10.883812,
+    "speech_end_s": 18.703625
+  },
+  "lt_003": {
+    "source_clip": "speech_161_wind_bed0_single_M_2428_snr+00.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": 0,
+    "speech_start_s": 11.248812,
+    "speech_end_s": 17.044937
+  },
+  "lt_004": {
+    "source_clip": "speech_166_wind_bed0_single_F_1993_snr+00.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": 0,
+    "speech_start_s": 11.564438,
+    "speech_end_s": 16.304188
+  },
+  "lt_005": {
+    "source_clip": "speech_247_rain_bed0_single_F_1993_snr-05.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -5,
+    "speech_start_s": 15.569375,
+    "speech_end_s": 19.894375
+  },
+  "lt_006": {
+    "source_clip": "speech_004_chirping_birds_bed0_single_M_2428_snr-15.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -15,
+    "speech_start_s": 10.646937,
+    "speech_end_s": 16.872438
+  },
+  "lt_007": {
+    "source_clip": "speech_324_engine_bed0_single_M_2428_snr-15.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -15,
+    "speech_start_s": 10.022375,
+    "speech_end_s": 15.405625
+  },
+  "lt_008": {
+    "source_clip": "speech_325_engine_bed0_single_M_2428_snr-20.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -20,
+    "speech_start_s": 10.447,
+    "speech_end_s": 16.485063
+  },
+  "lt_009": {
+    "source_clip": "speech_164_wind_bed0_single_M_2428_snr-15.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -15,
+    "speech_start_s": 11.250625,
+    "speech_end_s": 18.249813
+  },
+  "lt_010": {
+    "source_clip": "speech_248_rain_bed0_single_F_1993_snr-10.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -10,
+    "speech_start_s": 12.713437,
+    "speech_end_s": 18.625563
+  },
+  "lt_011": {
+    "source_clip": "speech_005_chirping_birds_bed0_single_M_2428_snr-20.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -20,
+    "speech_start_s": 10.890313,
+    "speech_end_s": 18.654937
+  },
+  "lt_012": {
+    "source_clip": "speech_328_engine_bed0_single_F_1993_snr-10.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -10,
+    "speech_start_s": 11.36775,
+    "speech_end_s": 15.91925
+  },
+  "lt_013": {
+    "source_clip": "speech_321_engine_bed0_single_M_2428_snr+00.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": 0,
+    "speech_start_s": 12.757687,
+    "speech_end_s": 19.308812
+  },
+  "lt_014": {
+    "source_clip": "speech_006_chirping_birds_bed0_single_F_1993_snr+00.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": 0,
+    "speech_start_s": 14.328812,
+    "speech_end_s": 18.916187
+  },
+  "lt_015": {
+    "source_clip": "speech_162_wind_bed0_single_M_2428_snr-05.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -5,
+    "speech_start_s": 13.381125,
+    "speech_end_s": 16.836125
+  },
+  "lt_016": {
+    "source_clip": "speech_010_chirping_birds_bed0_single_F_1993_snr-20.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -20,
+    "speech_start_s": 14.087375,
+    "speech_end_s": 17.958687
+  },
+  "lt_017": {
+    "source_clip": "speech_001_chirping_birds_bed0_single_M_2428_snr+00.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": 0,
+    "speech_start_s": 13.057937,
+    "speech_end_s": 16.288438
+  },
+  "lt_018": {
+    "source_clip": "speech_323_engine_bed0_single_M_2428_snr-10.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -10,
+    "speech_start_s": 10.74125,
+    "speech_end_s": 18.525688
+  },
+  "lt_019": {
+    "source_clip": "speech_169_wind_bed0_single_F_1993_snr-15.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -15,
+    "speech_start_s": 11.7935,
+    "speech_end_s": 17.494187
+  },
+  "lt_020": {
+    "source_clip": "speech_241_rain_bed0_single_M_2428_snr+00.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": 0,
+    "speech_start_s": 14.407562,
+    "speech_end_s": 19.655313
+  },
+  "lt_021": {
+    "source_clip": "speech_008_chirping_birds_bed0_single_F_1993_snr-10.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -10,
+    "speech_start_s": 13.790625,
+    "speech_end_s": 18.374063
+  },
+  "lt_022": {
+    "source_clip": "speech_167_wind_bed0_single_F_1993_snr-05.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -5,
+    "speech_start_s": 11.707125,
+    "speech_end_s": 17.011875
+  },
+  "lt_023": {
+    "source_clip": "speech_249_rain_bed0_single_F_1993_snr-15.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -15,
+    "speech_start_s": 11.63675,
+    "speech_end_s": 19.437438
+  },
+  "lt_024": {
+    "source_clip": "speech_168_wind_bed0_single_F_1993_snr-10.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -10,
+    "speech_start_s": 14.391063,
+    "speech_end_s": 19.945625
+  },
+  "lt_025": {
+    "source_clip": "speech_327_engine_bed0_single_F_1993_snr-05.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -5,
+    "speech_start_s": 11.343937,
+    "speech_end_s": 16.150813
+  },
+  "lt_026": {
+    "source_clip": "speech_165_wind_bed0_single_M_2428_snr-20.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -20,
+    "speech_start_s": 14.719188,
+    "speech_end_s": 19.342437
+  },
+  "lt_027": {
+    "source_clip": "speech_003_chirping_birds_bed0_single_M_2428_snr-10.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -10,
+    "speech_start_s": 10.641125,
+    "speech_end_s": 14.51425
+  },
+  "lt_028": {
+    "source_clip": "speech_246_rain_bed0_single_F_1993_snr+00.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": 0,
+    "speech_start_s": 12.694187,
+    "speech_end_s": 19.325187
+  },
+  "lt_029": {
+    "source_clip": "speech_170_wind_bed0_single_F_1993_snr-20.wav",
+    "bed_category": "wind",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -20,
+    "speech_start_s": 13.205687,
+    "speech_end_s": 17.668437
+  },
+  "lt_030": {
+    "source_clip": "speech_322_engine_bed0_single_M_2428_snr-05.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -5,
+    "speech_start_s": 15.308625,
+    "speech_end_s": 19.975562
+  },
+  "lt_031": {
+    "source_clip": "speech_009_chirping_birds_bed0_single_F_1993_snr-15.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -15,
+    "speech_start_s": 11.34925,
+    "speech_end_s": 18.205562
+  },
+  "lt_032": {
+    "source_clip": "speech_326_engine_bed0_single_F_1993_snr+00.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": 0,
+    "speech_start_s": 10.131687,
+    "speech_end_s": 16.981562
+  },
+  "lt_033": {
+    "source_clip": "speech_242_rain_bed0_single_M_2428_snr-05.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -5,
+    "speech_start_s": 10.365937,
+    "speech_end_s": 15.039
+  },
+  "lt_034": {
+    "source_clip": "speech_250_rain_bed0_single_F_1993_snr-20.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -20,
+    "speech_start_s": 12.702938,
+    "speech_end_s": 16.367875
+  },
+  "lt_035": {
+    "source_clip": "speech_244_rain_bed0_single_M_2428_snr-15.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -15,
+    "speech_start_s": 11.677312,
+    "speech_end_s": 17.5555
+  },
+  "lt_036": {
+    "source_clip": "speech_243_rain_bed0_single_M_2428_snr-10.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -10,
+    "speech_start_s": 12.105438,
+    "speech_end_s": 15.141125
+  },
+  "lt_037": {
+    "source_clip": "speech_245_rain_bed0_single_M_2428_snr-20.wav",
+    "bed_category": "rain",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -20,
+    "speech_start_s": 10.615125,
+    "speech_end_s": 17.163688
+  },
+  "lt_038": {
+    "source_clip": "speech_002_chirping_birds_bed0_single_M_2428_snr-05.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_M_2428",
+    "snr_db": -5,
+    "speech_start_s": 13.716188,
+    "speech_end_s": 19.409312
+  },
+  "lt_039": {
+    "source_clip": "speech_007_chirping_birds_bed0_single_F_1993_snr-05.wav",
+    "bed_category": "chirping_birds",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -5,
+    "speech_start_s": 14.972,
+    "speech_end_s": 19.049625
+  },
+  "lt_040": {
+    "source_clip": "speech_329_engine_bed0_single_F_1993_snr-15.wav",
+    "bed_category": "engine",
+    "bed_index": 0,
+    "speech_source_id": "single_F_1993",
+    "snr_db": -15,
+    "speech_start_s": 14.023875,
+    "speech_end_s": 18.634687
+  }
+}

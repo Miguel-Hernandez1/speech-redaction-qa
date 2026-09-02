@@ -4,3 +4,4 @@ mixed/
 scores/
 *.tar.gz
 *.zip
+listening/*.wav
